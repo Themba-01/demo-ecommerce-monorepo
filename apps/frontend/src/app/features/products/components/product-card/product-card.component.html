@@ -1,0 +1,25 @@
+<!-- <sl-card [@fadeIn]>
+  <img [ngSrc]="product.image || 'https://picsum.photos/id/28/500/500'" 
+       alt="{{ product.name }}" 
+       width="200" 
+       height="200" 
+       i18n-alt />
+  <h3>{{ product.name }}</h3>
+  <p>{{ product.price | currency }}</p>
+  <p *ngIf="product.quantity" i18n>Available: {{ product.quantity }}</p>
+  <sl-button [routerLink]="['/products', product.id]" i18n>View Details</sl-button>
+</sl-card> -->
+
+<sl-card [@fadeIn]>
+  <img
+    [ngSrc]="product.image || 'https://picsum.photos/id/28/500/500'"
+    alt="{{ product.name }}"
+    width="200"
+    height="200"
+    i18n-alt
+  />
+  <h3>{{ product.name }}</h3>
+  <p>{{ product.price | currency }}</p>
+  <p *ngIf="product.quantity" i18n>Available: {{ product.quantity }}</p>
+  <sl-button (click)="onViewDetails()" i18n>View Details</sl-button>
+</sl-card>

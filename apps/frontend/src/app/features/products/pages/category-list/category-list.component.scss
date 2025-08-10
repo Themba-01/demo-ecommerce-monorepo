@@ -1,0 +1,188 @@
+@use 'base/media-queries' as mq;
+@use 'components/pages';
+@use 'base/color-definitions';
+
+// Component-specific variables
+$card-max-width: 350px;
+$card-padding: var(--spacing-r-md, 0.5rem);
+$spinner-size: 40px;
+
+// Theme variables for light mode
+.theme-light--mode {
+  @include color-definitions.light-definitions;
+  --background-color: var(--page-background, #ffffff);
+  --text-color: var(--text-color-primary, #1a1a1a);
+  --text-secondary: var(--text-color-secondary, #666666);
+  --card-bg: var(--panels-background, #fbfbfb);
+  --septenary-contrast: var(--septenary-contrast, #f6f5f6);
+  --primary-contrast: var(--buttons-background, #e6e9ff);
+  --error-color: var(--status-color-error, #f11653);
+  --category-grid-bg: var(--primitive-gray-200, #e4e3e6);
+  --button-text: var(--full-contrast, #000000);
+  --buttons-background-hover: #d5d9ff;
+}
+
+// Theme variables for dark mode
+.theme-dark--mode {
+  @include color-definitions.dark-definitions;
+  --background-color: var(--page-background, #0f0f11);
+  --text-color: var(--text-color-primary, #f8f9fa);
+  --text-secondary: var(--text-color-secondary, #a39fa9);
+  --card-bg: var(--panels-background, #151417);
+  --septenary-contrast: var(--septenary-contrast, #232125);
+  --primary-contrast: #b0243e; // Darker red for ~7:1 contrast
+  --error-color: var(--status-color-error, #f11653);
+  --category-grid-bg: var(--primitive-gray-700, #413e46);
+  --button-text: var(--full-contrast, #ffffff);
+  --buttons-background-hover: #9c1f37;
+}
+
+:host {
+  @include pages.read-page;
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: 100%;
+  max-width: var(--page-width, 80ch);
+  padding: var(--layout-padding, 1rem);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  main {
+    h1 {
+      margin: var(--spacing-r-md, 0.5rem) 0;
+      text-align: center;
+      font-size: 2rem;
+      color: var(--text-color);
+      font-family: var(--inter-font, 'Inter', sans-serif);
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: var(--spacing-r-lg, 0.75rem);
+      color: var(--text-secondary);
+      font-family: var(--inter-font, 'Inter', sans-serif);
+      font-size: var(--font-size-md, 1rem);
+    }
+
+    .loading {
+      display: block;
+      margin: var(--spacing-r-5xl, 2.5rem) auto;
+      font-size: $spinner-size;
+      --track-width: 4px;
+      --track-color: var(--septenary-contrast);
+      --indicator-color: var(--primary-contrast);
+    }
+
+    .error {
+      color: var(--error-color);
+      font-weight: var(--font-weight-bold, 700);
+      text-align: center;
+      margin: var(--spacing-r-xl, 1rem) auto;
+      font-family: var(--inter-font, 'Inter', sans-serif);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax($card-max-width, 1fr));
+      gap: var(--spacing-r-lg, 0.75rem);
+      padding: var(--spacing-r-md, 0.5rem);
+      margin-bottom: var(--spacing-r-xl, 1rem);
+      background-color: var(--category-grid-bg);
+
+      @include mq.for-phone-only {
+        grid-template-columns: 1fr;
+      }
+
+      sl-card {
+        --padding: $card-padding;
+        --border: 2px solid var(--septenary-contrast);
+        background-color: var(--card-bg);
+        color: var(--text-color);
+        --sl-shadow: var(--sl-shadow-medium, 0 4px 8px rgba(0, 0, 0, 0.2));
+        cursor: pointer; // Indicate clickability
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: var(--buttons-background-hover); // Visual feedback
+        }
+
+        h3 {
+          margin: 0 0 var(--spacing-r-sm, 0.375rem);
+          font-size: 1.5rem;
+          color: var(--text-color);
+          font-family: var(--inter-font, 'Inter', sans-serif);
+        }
+
+        p {
+          margin: 0 0 var(--spacing-r-md, 0.5rem);
+          color: var(--text-secondary);
+          font-size: var(--font-size-md, 1rem);
+          font-family: var(--inter-font, 'Inter', sans-serif);
+        }
+
+        sl-button {
+          display: block;
+          margin: var(--spacing-r-sm, 0.375rem) auto 0;
+          --sl-input-height-medium: 40px;
+          --sl-button-font-size-medium: var(--font-size-md, 1rem);
+          --sl-color-primary-600: var(--primary-contrast);
+          --sl-shadow: var(--sl-shadow-small, 0 2px 4px rgba(0, 0, 0, 0.1));
+          opacity: 1 !important;
+          cursor: default; // Disable button cursor
+
+          &::part(base) {
+            background-color: var(--primary-contrast);
+            color: var(--button-text);
+            border: 1px solid var(--septenary-contrast);
+            font-weight: var(--font-weight-xregular, 500);
+            padding: var(--spacing-r-sm, 0.375rem) var(--spacing-r-md, 0.5rem);
+            border-radius: var(--border-radius-medium, 0.375rem);
+            opacity: 1 !important;
+            font-family: var(--inter-font, 'Inter', sans-serif);
+            font-size: var(--font-size-md, 1rem);
+            line-height: var(--line-height-md, 1.25rem);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none; // Disable button clicks
+          }
+
+          &::part(label) {
+            color: var(--button-text) !important;
+            display: block;
+            visibility: visible !important;
+            padding: var(--spacing-r-xs, 0.125rem) var(--spacing-r-sm, 0.375rem);
+            opacity: 1 !important;
+            font-family: var(--inter-font, 'Inter', sans-serif);
+            font-size: var(--font-size-md, 1rem);
+            line-height: var(--line-height-md, 1.25rem);
+          }
+
+          &:hover::part(base) {
+            background-color: var(--primary-contrast);
+            color: var(--button-text);
+            opacity: 1 !important;
+          }
+
+          &:hover::part(label) {
+            color: var(--button-text) !important;
+            opacity: 1 !important;
+          }
+        }
+      }
+    }
+
+    p:not(.error) {
+      text-align: center;
+      color: var(--text-secondary);
+      margin: var(--spacing-r-xl, 1rem) auto;
+      font-style: italic;
+      font-family: var(--inter-font, 'Inter', sans-serif);
+      font-size: var(--font-size-md, 1rem);
+    }
+  }
+}

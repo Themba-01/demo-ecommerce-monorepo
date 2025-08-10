@@ -1,0 +1,177 @@
+@use 'base/media-queries' as mq;
+@use 'components/pages';
+
+// Define CSS custom properties for theming
+:root {
+  --background-color: #000000; // Black background for dark mode
+  --text-primary: #ffffff; // White for dark mode
+  --text-secondary: #d1d5db; // Light gray for dark mode
+  --error-color: #f87171; // Light red for dark mode
+  --spinner-color: #ffffff; // White spinner for dark mode
+  --septenary-contrast: #ffffff; // Match home.component.scss
+  --sl-color-neutral-700: #d1d5db; // Light gray for dark mode elements
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background-color: #ffffff; // White background for light mode
+    --text-primary: #1a1a1a; // Dark gray for light mode
+    --text-secondary: #4a4a4a; // Medium gray for light mode
+    --error-color: #b91c1c; // Darker red for light mode
+    --spinner-color: #000000; // Black spinner for light mode
+    --septenary-contrast: #000000; // Match light mode
+    --sl-color-neutral-700: #4a4a4a; // Medium gray for light mode elements
+  }
+}
+
+:host {
+  @include pages.read-page;
+  background-color: var(--background-color);
+}
+
+.welcome-message {
+  text-align: center;
+  margin: var(--spacing-r-md, 2rem) 0;
+  padding: var(--spacing-r-md, 1rem);
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    text-shadow: var(--background-color) 0 0 8px; // Subtle shadow for dark mode
+  }
+
+  p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
+    text-shadow: var(--background-color) 0 0 4px;
+  }
+
+  @include mq.for-phone-only {
+    h1 {
+      font-size: 2rem; // Smaller for mobile, like home.component.scss
+    }
+    p {
+      font-size: 1rem;
+    }
+  }
+}
+
+h2 {
+  color: var(--text-primary);
+  text-align: center;
+  margin: var(--spacing-r-md, 1rem) 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-r-lg);
+  padding: var(--spacing-r-md);
+  margin-bottom: var(--spacing-r-xl, 2rem);
+
+  @include mq.for-phone-only {
+    grid-template-columns: 1fr;
+  }
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: var(--spacing-r-md);
+  color: var(--sl-color-neutral-700); // Use theme-aware neutral color
+}
+
+sl-spinner {
+  font-size: 2rem;
+  margin: var(--spacing-r-md) auto;
+  --indicator-color: var(--spinner-color); // Theme-aware spinner color
+}
+
+.why-choose-twirlshop {
+  margin: var(--spacing-r-xl, 2rem) 0;
+  padding: var(--spacing-r-md, 1rem);
+  text-align: center;
+
+  h2 {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-r-lg, 2rem);
+    text-shadow: var(--background-color) 0 0 8px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-r-lg, 2rem);
+    padding: var(--spacing-r-md, 1rem);
+
+    @include mq.for-phone-only {
+      grid-template-columns: 1fr;
+    }
+
+    .feature {
+      padding: var(--spacing-r-md, 1rem);
+      border-radius: var(--sl-border-radius-medium, 4px);
+      background: var(--background-color);
+      border: 1px solid var(--sl-color-neutral-700);
+
+      .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-r-sm, 0.5rem);
+        color: var(--sl-color-primary-500, #3b82f6); // Blue for dark mode
+
+        @media (prefers-color-scheme: light) {
+          color: var(--sl-color-primary-600, #2563eb); // Darker blue for light mode
+        }
+      }
+
+      h3 {
+        font-size: 1.3rem;
+        margin: var(--spacing-r-sm, 0.5rem) 0;
+        color: var(--text-primary);
+        text-shadow: var(--background-color) 0 0 4px;
+      }
+
+      p {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        text-shadow: var(--background-color) 0 0 4px;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+.cta-section {
+  margin: var(--spacing-r-xl, 2rem) 0;
+  padding: var(--spacing-r-md, 1rem);
+  text-align: center;
+
+  h2 {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-r-md, 1rem);
+    text-shadow: var(--background-color) 0 0 8px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-r-lg, 2rem);
+    line-height: 1.5;
+    text-shadow: var(--background-color) 0 0 4px;
+  }
+
+  sl-button {
+    --sl-color-primary-600: var(--septenary-contrast);
+    --sl-color-neutral-0: var(--background-color);
+  }
+}

@@ -1,0 +1,31 @@
+<main>
+  <h1 i18n>Search Results for "{{ query() }}"</h1>
+  <p *ngIf="query()" i18n>Found {{ searchService.totalItems() }} products</p>
+  <sl-select placeholder="Sort by" [(ngModel)]="sort" (sl-change)="onSortChange($event)" i18n-placeholder>
+    <sl-option value="price_asc" i18n>Price: Low to High</sl-option>
+    <sl-option value="price_desc" i18n>Price: High to Low</sl-option>
+    <sl-option value="name_asc" i18n>Name: A-Z</sl-option>
+    <sl-option value="name_desc" i18n>Name: Z-A</sl-option>
+  </sl-select>
+  <sl-spinner *ngIf="searchService.loading()" class="loading"></sl-spinner>
+  <sl-alert *ngIf="searchService.error()" variant="danger" open i18n>
+    {{ searchService.error() }}
+  </sl-alert>
+  <div class="product-grid" *ngIf="!searchService.loading() && !searchService.error() && searchService.results().length > 0">
+    <app-product-card *ngFor="let product of searchService.results()" [product]="product"></app-product-card>
+  </div>
+  <p *ngIf="!searchService.loading() && !searchService.error() && searchService.results().length === 0 && query()" i18n>
+    No results found for "{{ query() }}"
+  </p>
+  <mat-paginator
+    *ngIf="!searchService.loading() && !searchService.error() && searchService.totalItems() > 0"
+    [length]="searchService.totalItems()"
+    [pageSize]="pageSize()"
+    [pageIndex]="page()"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="onPageChange($event)"
+    [showFirstLastButtons]="true"
+    aria-label="Select page of search results"
+    i18n-aria-label
+  ></mat-paginator>
+</main>

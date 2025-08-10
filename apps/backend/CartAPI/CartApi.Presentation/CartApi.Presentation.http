@@ -1,0 +1,6 @@
+@CartApi.Presentation_HostAddress = http://localhost:5270
+
+GET {{CartApi.Presentation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,44 @@
+<main>
+  <h1 i18n>Shopping Cart</h1>
+  <sl-spinner *ngIf="cartService.loading()" class="loading"></sl-spinner>
+  <sl-alert *ngIf="cartService.error()" variant="danger" open>{{ cartService.error() }}</sl-alert>
+  <div *ngIf="!cartService.loading() && !cartService.error() && cartItems().length > 0">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th i18n>Product</th>
+          <th i18n>Variant</th>
+          <th i18n>Price</th>
+          <th i18n>Quantity</th>
+          <th i18n>Total</th>
+          <th i18n>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cartItems()">
+          <td>{{ item.product?.name || 'Loading...' }}</td>
+          <td>{{ getVariantSize(item) }}</td>
+          <td>{{ item.price | currency }}</td>
+          <td>
+            <sl-input
+              type="number"
+              [value]="item.quantity"
+              (sl-change)="updateQuantity(item, $event)"
+              min="1"
+              size="small"
+            ></sl-input>
+          </td>
+          <td>{{ (item.price * item.quantity) | currency }}</td>
+          <td><sl-button variant="danger" (click)="removeItem(item.id)" i18n>Remove</sl-button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="cart-total">
+      <strong i18n>Total: {{ getTotal() | currency }}</strong>
+      <sl-button variant="primary" [routerLink]="['/checkout']" i18n>Proceed to Checkout</sl-button>
+    </div>
+  </div>
+  <p *ngIf="!cartService.loading() && !cartService.error() && cartItems().length === 0" i18n>
+    Your cart is empty
+  </p>
+</main>

@@ -1,0 +1,5 @@
+<sl-icon-button name="cart" [routerLink]="['/cart']" i18n-label label="View cart">
+  <sl-badge *ngIf="cartService.cartItemCount() > 0" variant="primary" pill>
+    {{ cartService.cartItemCount() }}
+  </sl-badge>
+</sl-icon-button>

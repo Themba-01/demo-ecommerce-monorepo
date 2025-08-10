@@ -1,0 +1,40 @@
+<sl-drawer
+  label="Your Cart"
+  i18n-label
+  [open]="isOpen()"
+  (sl-after-hide)="close()"
+  class="mini-cart"
+  placement="end"
+>
+  <div class="mini-cart-content" @fadeInOut>
+    <sl-alert variant="success" duration="3000" open i18n>
+      Item added to cart!
+    </sl-alert>
+    <div class="cart-items" *ngIf="(cartItems()?.items?.length || 0) > 0; else emptyCart">
+      <div class="cart-item" *ngFor="let item of cartItems()?.items || []">
+        <img
+          [ngSrc]="item.product?.image || 'https://picsum.photos/id/28/50/50'"
+          alt="{{ item.product?.name || 'Product' }} thumbnail"
+          width="50"
+          height="50"
+          loading="lazy"
+          i18n-alt
+        />
+        <div class="item-details">
+          <h4>{{ item.product?.name || 'Product' }}</h4>
+          <p>{{ getVariantSize(item) }}</p>
+          <p>{{ item.quantity }} x {{ item.price | currency }}</p>
+        </div>
+      </div>
+      <div class="subtotal">
+        <strong i18n>Subtotal:</strong> {{ getSubtotal() | currency }}
+      </div>
+    </div>
+    <ng-template #emptyCart>
+      <p i18n>Your cart is empty.</p>
+    </ng-template>
+  </div>
+  <sl-button slot="footer" variant="primary" (click)="navigateToCart()" i18n>View Cart</sl-button>
+  <sl-button slot="footer" variant="default" (click)="close()" i18n>Continue Shopping</sl-button>
+  <sl-button slot="footer" variant="success" (click)="navigateToCheckout()" i18n>Checkout</sl-button>
+</sl-drawer>

@@ -1,0 +1,13 @@
+// namespace ProductApi.Application.DTOs
+// {
+//     public record ProductVariantDTO(
+//         int Id,
+//         int ProductId,
+//         string Size,
+//         string? Color,
+//         int StockQuantity,
+//         decimal? Price
+//     );
+
+   
+// }

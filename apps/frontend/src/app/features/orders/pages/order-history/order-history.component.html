@@ -1,0 +1,31 @@
+<main>
+  <h1 i18n>Order History</h1>
+  <sl-spinner *ngIf="loading()"></sl-spinner>
+  <sl-alert *ngIf="error()" variant="danger" open>{{ error() }}</sl-alert>
+
+  <section *ngIf="orders().length && !loading() && !error()">
+    <table class="order-table">
+      <thead>
+        <tr>
+          <th i18n>Order ID</th>
+          <th i18n>Date</th>
+          <th i18n>Product</th>
+          <th i18n>Quantity</th>
+          <th i18n>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders()">
+          <td>{{ order.id }}</td>
+          <td>{{ order.orderedDate | date: 'medium' }}</td>
+          <td>{{ order.productName }}</td>
+          <td>{{ order.purchaseQuantity }}</td>
+          <td>
+            <sl-button variant="primary" [routerLink]="['/checkout/order-confirmation', order.id]" i18n>View Details</sl-button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <p *ngIf="!orders().length && !loading() && !error()" i18n>No orders found</p>
+</main>

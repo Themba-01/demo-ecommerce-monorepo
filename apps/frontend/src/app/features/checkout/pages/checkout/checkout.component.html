@@ -1,0 +1,92 @@
+<main>
+  <h1 i18n>Checkout</h1>
+  <sl-spinner *ngIf="checkoutService.loading()"></sl-spinner>
+  <sl-alert *ngIf="checkoutService.error()" variant="danger" open>
+    {{ checkoutService.error() }}
+    <sl-button slot="action" variant="neutral" (click)="submitOrder()" i18n>Retry</sl-button>
+  </sl-alert>
+  <sl-alert *ngIf="paymentError()" variant="danger" open>{{ paymentError() }}</sl-alert>
+
+  <section class="cart-summary">
+    <h2 i18n>Order Summary</h2>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th i18n>Product</th>
+          <th i18n>Variant</th>
+          <th i18n>Quantity</th>
+          <th i18n>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cartItems()">
+          <td>{{ item.productName || 'Product ID: ' + item.productId }}</td>
+          <td>{{ item.variantName || (item.productVariantId ? 'Variant ' + item.productVariantId : 'N/A') }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price * item.quantity | currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p i18n>Subtotal: {{ getSubtotal() | currency }}</p>
+    <p i18n>Tax (10%): {{ getTax() | currency }}</p>
+    <p i18n>Shipping: {{ getShipping() | currency }}</p>
+    <strong i18n>Total: {{ getTotal() | currency }}</strong>
+  </section>
+
+  <form [formGroup]="checkoutForm" (ngSubmit)="submitOrder()">
+    <section class="address">
+      <h2 i18n>Shipping Address</h2>
+      <sl-input
+        label="Email"
+        type="email"
+        formControlName="email"
+        ngDefaultControl
+        [class.invalid]="checkoutForm.get('email')?.touched && checkoutForm.get('email')?.invalid"
+      ></sl-input>
+      <div *ngIf="checkoutForm.get('email')?.touched && checkoutForm.get('email')?.hasError('required')" i18n>Email is required</div>
+      <div *ngIf="checkoutForm.get('email')?.touched && checkoutForm.get('email')?.hasError('email')" i18n>Invalid email format</div>
+      <sl-input
+        label="Street"
+        formControlName="street"
+        ngDefaultControl
+        [class.invalid]="checkoutForm.get('street')?.touched && checkoutForm.get('street')?.invalid"
+      ></sl-input>
+      <div *ngIf="checkoutForm.get('street')?.touched && checkoutForm.get('street')?.hasError('required')" i18n>Street is required</div>
+      <sl-input
+        label="City"
+        formControlName="city"
+        ngDefaultControl
+        [class.invalid]="checkoutForm.get('city')?.touched && checkoutForm.get('city')?.invalid"
+      ></sl-input>
+      <div *ngIf="checkoutForm.get('city')?.touched && checkoutForm.get('city')?.hasError('required')" i18n>City is required</div>
+      <sl-input
+        label="State"
+        formControlName="state"
+        ngDefaultControl
+        [class.invalid]="checkoutForm.get('state')?.touched && checkoutForm.get('state')?.invalid"
+      ></sl-input>
+      <div *ngIf="checkoutForm.get('state')?.touched && checkoutForm.get('state')?.hasError('required')" i18n>State is required</div>
+      <sl-input
+        label="Postal Code"
+        formControlName="postalCode"
+        ngDefaultControl
+        [class.invalid]="checkoutForm.get('postalCode')?.touched && checkoutForm.get('postalCode')?.invalid"
+      ></sl-input>
+      <div *ngIf="checkoutForm.get('postalCode')?.touched && checkoutForm.get('postalCode')?.hasError('required')" i18n>Postal Code is required</div>
+      <sl-input
+        label="Country"
+        formControlName="country"
+        ngDefaultControl
+        [class.invalid]="checkoutForm.get('country')?.touched && checkoutForm.get('country')?.invalid"
+      ></sl-input>
+      <div *ngIf="checkoutForm.get('country')?.touched && checkoutForm.get('country')?.hasError('required')" i18n>Country is required</div>
+    </section>
+
+    <section class="payment">
+      <h2 i18n>Payment Details</h2>
+      <div id="card-element"></div>
+    </section>
+
+    <sl-button variant="primary" type="submit" i18n>Place Order</sl-button>
+  </form>
+</main>

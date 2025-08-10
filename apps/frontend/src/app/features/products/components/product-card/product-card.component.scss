@@ -1,0 +1,96 @@
+@use 'base/media-queries' as mq;
+@use 'base/themes' as themes;
+
+sl-card {
+  max-width: 300px;
+  margin: 0 auto;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: var(--sl-border-radius-medium);
+  overflow: visible;
+
+  .theme-dark--mode & {
+    background: var(--card-background, #1a1a1a); // Dark mode card background
+  }
+
+  .theme-light--mode & {
+    background: var(--card-background, #ffffff); // Light mode card background
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sl-shadow-large);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    .theme-dark--mode & {
+      background: var(--image-background, #4a4a4a); // Dark mode image fallback
+    }
+
+    .theme-light--mode & {
+      background: var(--image-background, #f0f0f0); // Light mode image fallback
+    }
+  }
+
+  h3 {
+    margin: var(--spacing-r-sm) 0;
+    font-size: 1.2rem;
+    text-align: center;
+
+    .theme-dark--mode & {
+      color: var(--card-text, #ffffff); // Dark mode text
+    }
+
+    .theme-light--mode & {
+      color: var(--card-text, #1a1a1a); // Light mode text
+    }
+  }
+
+  p {
+    margin: var(--spacing-r-xs) 0;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.4;
+
+    .theme-dark--mode & {
+      color: var(--sl-color-neutral-700, #d1d5db); // Dark mode secondary text
+    }
+
+    .theme-light--mode & {
+      color: var(--sl-color-neutral-700, #4a4a4a); // Light mode secondary text
+    }
+  }
+
+  // Increase specificity for price and quantity <p> elements
+  ::part(base) p {
+    .theme-dark--mode & {
+      color: var(--sl-color-neutral-700, #d1d5db) !important; // Force dark mode
+    }
+
+    .theme-light--mode & {
+      color: var(--sl-color-neutral-700, #4a4a4a) !important; // Force light mode
+    }
+  }
+
+  sl-button {
+    display: block;
+    margin: var(--spacing-r-sm) auto;
+
+    .theme-dark--mode & {
+      --sl-color-primary-600: var(--button-text, #1a1a1a);
+      --sl-color-neutral-0: var(--button-background, #ffffff);
+    }
+
+    .theme-light--mode & {
+      --sl-color-primary-600: var(--button-text, #ffffff);
+      --sl-color-neutral-0: var(--button-background, #1a1a1a);
+    }
+  }
+
+  @include mq.for-phone-only {
+    max-width: 100%;
+  }
+}

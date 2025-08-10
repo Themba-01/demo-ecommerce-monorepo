@@ -1,0 +1,16 @@
+// using ProductApi.Application.DTOs;
+
+// namespace CheckoutApi.Application.DTOs
+// {
+    
+
+//     public record AddressDTO(
+//         string Street,
+//         string City,
+//         string State,
+//         string PostalCode,
+//         string Country
+//     );
+
+    
+// }

@@ -1,0 +1,38 @@
+# Normalize all text files to LF in the repository
+* text=auto eol=lf
+
+# Explicitly enforce LF for source and configuration files
+*.cs text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.scss text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.config text eol=lf
+*.sln text eol=lf
+*.csproj text eol=lf
+
+# Yarn-specific files
+/.yarn/** linguist-vendored
+/.yarn/releases/* binary
+/.yarn/plugins/**/* binary
+/.pnp.* binary linguist-generated
+
+# Binary files (images, fonts, etc.)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+
+# Optional: Treat project files as binary to avoid merge conflicts
+*.sln merge=binary
+*.csproj merge=binary

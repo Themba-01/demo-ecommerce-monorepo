@@ -1,0 +1,16 @@
+{
+  "name": "@ecommerce/backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "dotnet run --project ApiGateway/ApiGateway.Presentation/ApiGateway.Presentation.csproj",
+    "build": "turbo run build --filter=@ecommerce/backend",
+    "lint": "echo 'No linting for backend yet'",
+    "test": "echo 'No tests for backend yet'",
+    "start": "dotnet run --project ApiGateway/ApiGateway.Presentation/ApiGateway.Presentation.csproj",
+    "start:product": "dotnet run --project ProductAPI/ProductApi.Presentation/ProductApi.Presentation.csproj",
+    "start:order": "dotnet run --project OrderAPI/OrderApi.Presentation/OrderApi.Presentation.csproj",
+    "start:auth": "dotnet run --project AuthenticationAPI/AuthenticationApi.Presentation/AuthenticationApi.Presentation.csproj",
+    "start:gateway": "dotnet run --project ApiGateway/ApiGateway.Presentation/ApiGateway.Presentation.csproj"
+  }
+}

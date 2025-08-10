@@ -1,0 +1,10 @@
+<sl-input
+  placeholder="Search for products..."
+  [(ngModel)]="query"
+  (sl-input)="onSearch()"
+  (sl-clear)="clearSearch()"
+  clearable
+  i18n-placeholder
+>
+  <sl-icon name="search" slot="prefix"></sl-icon>
+</sl-input>

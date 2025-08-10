@@ -1,0 +1,24 @@
+{
+  "name": "demo-ecommerce-monorepo",
+  "packageManager": "yarn@4.6.0",
+  "workspaces": [
+    "apps/*",
+    "packages/common",
+    "packages/common-dotnet"
+  ],
+  "scripts": {
+    "install-all": "yarn workspaces foreach npm install",
+    "build": "yarn workspaces foreach run build",
+    "start:frontend": "yarn workspace @ecommerce/frontend start",
+    "start:backend": "yarn workspace @ecommerce/backend start",
+    "start:product": "yarn workspace @ecommerce/backend run start:product",
+    "start:order": "yarn workspace @ecommerce/backend run start:order",
+    "start:auth": "yarn workspace @ecommerce/backend run start:auth",
+    "start:gateway": "yarn workspace @ecommerce/backend run start:gateway",
+    "start:backend:all": "concurrently --kill-others-on-fail \"yarn start:product\" \"yarn start:order\" \"yarn start:auth\" \"yarn start:gateway\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "turbo": "^2.5.3"
+  }
+}

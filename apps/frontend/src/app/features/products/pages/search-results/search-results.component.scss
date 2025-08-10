@@ -1,0 +1,27 @@
+main {
+  padding: 20px;
+}
+h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+p {
+  margin-bottom: 20px;
+}
+sl-select {
+  margin-bottom: 20px;
+  max-width: 200px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+sl-spinner.loading {
+  font-size: 24px;
+  display: block;
+  margin: 20px auto;
+}
+sl-alert {
+  margin-bottom: 20px;
+}

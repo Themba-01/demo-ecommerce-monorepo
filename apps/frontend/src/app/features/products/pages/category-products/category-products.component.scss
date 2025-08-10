@@ -1,0 +1,152 @@
+@use 'base/media-queries' as mq;
+
+:root {
+  --background-color: #000000; // Black background for dark mode
+  --text-primary: #ffffff; // White for dark mode
+  --text-secondary: #d1d5db; // Light gray for dark mode
+  --error-color: #f87171; // Light red for dark mode
+  --spinner-color: #ffffff; // White spinner for dark mode
+  --septenary-contrast: #ffffff; // Contrast for buttons
+  --sl-color-neutral-700: #d1d5db; // Neutral gray for dark mode
+  --card-border-color: #d1d5db; // Border for cards in dark mode
+  --button-primary: #3b82f6; // Blue for buttons in dark mode
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background-color: #ffffff; // White background for light mode
+    --text-primary: #1a1a1a; // Dark gray for light mode
+    --text-secondary: #4a4a4a; // Medium gray for light mode
+    --error-color: #b91c1c; // Darker red for light mode
+    --spinner-color: #000000; // Black spinner for light mode
+    --septenary-contrast: #000000; // Contrast for light mode
+    --sl-color-neutral-700: #4a4a4a; // Neutral gray for light mode
+    --card-border-color: #4a4a4a; // Border for cards in light mode
+    --button-primary: #2563eb; // Darker blue for buttons in light mode
+  }
+}
+
+:host {
+  main {
+    position: relative;
+    padding: var(--spacing-r-lg, 1.5rem);
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--background-color);
+
+    @include mq.for-phone-only {
+      padding: var(--spacing-r-md, 1rem);
+    }
+
+    h1 {
+      color: var(--text-primary);
+      font-size: var(--font-size-xl, 2rem);
+      font-weight: var(--font-weight-bold, 700);
+      margin-bottom: var(--spacing-r-md, 1rem);
+      text-align: center;
+      text-shadow: var(--background-color) 0 0 4px;
+
+      @include mq.for-tablet-up {
+        font-size: var(--font-size-2xl, 2.5rem);
+      }
+    }
+
+    .loading {
+      display: block;
+      margin: var(--spacing-r-xl, 2rem) auto;
+      --track-width: 4px;
+      --indicator-color: var(--spinner-color);
+      --track-color: var(--sl-color-neutral-700);
+    }
+
+    .error {
+      color: var(--error-color);
+      font-size: var(--font-size-sm, 0.875rem);
+      font-weight: var(--font-weight-medium, 500);
+      text-align: center;
+      padding: var(--spacing-r-md, 1rem);
+      border: var(--spacing-xs, 2px) solid var(--error-color);
+      border-radius: var(--sl-border-radius-medium, 4px);
+      background: var(--background-color);
+      margin-bottom: var(--spacing-r-lg, 1.5rem);
+      text-shadow: var(--background-color) 0 0 4px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-r-lg, 1.5rem);
+      padding: var(--spacing-r-md, 1rem);
+
+      @include mq.for-phone-only {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-r-md, 1rem);
+      }
+
+      app-product-card {
+        display: block;
+        background: var(--background-color);
+        border: var(--spacing-xs, 2px) solid var(--card-border-color);
+        border-radius: var(--sl-border-radius-medium, 4px);
+        padding: var(--spacing-r-md, 1rem);
+        box-shadow: 0 var(--spacing-sm, 4px) var(--spacing-md, 8px) rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 var(--spacing-md, 8px) var(--spacing-lg, 12px) rgba(0, 0, 0, 0.3);
+        }
+      }
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: var(--font-size-md, 1rem);
+      font-weight: var(--font-weight-light, 300);
+      line-height: var(--line-height-md, 1.5);
+      text-align: center;
+      margin-bottom: var(--spacing-r-lg, 1.5rem);
+      text-shadow: var(--background-color) 0 0 4px;
+    }
+
+    mat-paginator {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--spacing-r-lg, 1.5rem);
+      background: var(--background-color);
+      border: var(--spacing-xs, 2px) solid var(--card-border-color);
+      border-radius: var(--sl-border-radius-medium, 4px);
+      padding: var(--spacing-sm, 4px);
+
+      ::ng-deep .mat-mdc-paginator-container {
+        color: var(--text-primary);
+        font-size: var(--font-size-sm, 0.875rem);
+
+        .mat-mdc-paginator-page-size-select {
+          background: var(--sl-color-neutral-700);
+          border: var(--spacing-xs, 2px) solid var(--card-border-color);
+          border-radius: var(--sl-border-radius-small, 2px);
+        }
+
+        .mat-mdc-paginator-range-actions {
+          button {
+            color: var(--button-primary);
+            background: var(--background-color);
+            border: var(--spacing-xs, 2px) solid var(--card-border-color);
+            border-radius: var(--sl-border-radius-small, 2px);
+            transition: background 0.2s ease;
+
+            &:hover {
+              background: var(--sl-color-neutral-700);
+            }
+
+            &:disabled {
+              color: var(--text-secondary);
+              border-color: var(--sl-color-neutral-700);
+            }
+          }
+        }
+      }
+    }
+  }
+}

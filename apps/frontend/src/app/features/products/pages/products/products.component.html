@@ -1,0 +1,64 @@
+<main>
+  <h1 i18n>Browse Categories</h1>
+  <p i18n>Explore our wide range of product categories</p>
+
+  <sl-spinner *ngIf="categoryService.loading()" class="loading"></sl-spinner>
+  <p *ngIf="!categoryService.loading() && categoryService.error()" class="error" i18n>
+    {{ categoryService.error() }}
+  </p>
+  <div
+    class="category-grid"
+    *ngIf="!categoryService.loading() && !categoryService.error() && categories().length > 0"
+  >
+    <sl-card
+      *ngFor="let category of categories()"
+      [class.selected]="category.id === selectedCategory()?.id"
+      (click)="loadCategory(category.id)"
+    >
+      <h3>{{ category.name }}</h3>
+      <p *ngIf="category.description">{{ category.description }}</p>
+      <sl-button variant="primary" i18n>View Products</sl-button>
+    </sl-card>
+  </div>
+  <p
+    *ngIf="!categoryService.loading() && !categoryService.error() && categories().length === 0"
+    i18n
+  >
+    No categories available
+  </p>
+
+  <section *ngIf="selectedCategory()">
+    <h2 i18n>Products in {{ selectedCategory()?.name }}</h2>
+    <sl-spinner *ngIf="categoryService.loading()" class="loading"></sl-spinner>
+    <p *ngIf="!categoryService.loading() && categoryService.error()" class="error" i18n>
+      {{ categoryService.error() }}
+    </p>
+    <div
+      class="product-grid"
+      *ngIf="!categoryService.loading() && !categoryService.error() && products().length > 0"
+      [@fadeIn]
+    >
+      <app-product-card
+        *ngFor="let product of products()"
+        [product]="product"
+        (viewDetails)="openProductDetails($event)"
+      ></app-product-card>
+    </div>
+    <p
+      *ngIf="!categoryService.loading() && !categoryService.error() && products().length === 0"
+      i18n
+    >
+      No products available in this category
+    </p>
+    <mat-paginator
+      *ngIf="!categoryService.loading() && !categoryService.error() && totalItems() > 0"
+      [length]="totalItems()"
+      [pageSize]="pageSize()"
+      [pageIndex]="page()"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)"
+      aria-label="Select page of products"
+      i18n-aria-label
+    ></mat-paginator>
+  </section>
+</main>

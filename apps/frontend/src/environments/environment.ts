@@ -1,0 +1,15 @@
+// This file can be replaced during build by using the `fileReplacements` array.
+// `ng build` replaces `environment.ts` with `environment.production.ts`.
+// The list of file replacements can be found in `angular.json`.
+
+//export const environment = {
+  //domain: 'http://localhost:4200',
+  // ApiBaseUrl: 'http://localhost:3000', // For local development with https://github.com/Ismaestro/nestjs-example-app
+  //apiBaseUrl: 'http://localhost:3000',
+//};
+
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:5100',
+  stripePublishableKey: ''
+};

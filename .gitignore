@@ -1,0 +1,74 @@
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+#.yarn/cache  # Uncomment if using Yarn zero-installs
+.pnp.*
+node_modules/
+
+# Turborepo
+.turbo/
+
+# Build outputs
+dist/
+build/
+bin/
+obj/
+.angular/
+Debug/
+Release/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# npm (since you're using Yarn)
+package-lock.json
+
+# IDE-specific
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.vspscc
+*.vssscc
+
+# Temporary files
+*.log
+*.tmp
+*.pdb
+*.ilk
+*.obj
+*.iobj
+*.ipdb
+*.cachefile
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Testing and coverage
+TestResult.xml
+*.coverage
+*.coveragexml
+FakesAssemblies/
+BenchmarkDotNet.Artifacts/
+
+# Database files
+*.mdf
+*.ldf
+*.ndf

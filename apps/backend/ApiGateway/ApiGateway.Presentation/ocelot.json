@@ -1,0 +1,364 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/welcome",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/",
+      "UpstreamHttpMethods": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/authentication/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/api/authentication/{everything}",
+      "UpstreamHttpMethods": ["GET", "POST", "PUT", "DELETE"],
+      "RateLimitOptions": {
+        "ClientWhitelist": [],
+        "EnableRateLimiting": true,
+        "Period": "60s",
+        "PeriodTimespan": 10,
+        "Limit": 1
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/products",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/products",
+      "UpstreamHttpMethods": ["GET"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/products/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/products/{id}",
+      "UpstreamHttpMethods": ["GET"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/products/{productId}/stock",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/products/{productId}/stock",
+      "UpstreamHttpMethods": ["PUT"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/product-variants/{variantId}/stock",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/product-variants/{variantId}/stock",
+      "UpstreamHttpMethods": ["PUT"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+
+    {
+      "DownstreamPathTemplate": "/api/cart",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/api/cart",
+      "UpstreamHttpMethods": ["GET", "POST"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "Api-Gateway": "Ocelot",
+        "Authorization": "{Authorization}"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/cart/user/{userId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/api/cart/user/{userId}",
+      "UpstreamHttpMethods": ["GET"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "Api-Gateway": "Ocelot",
+        "Authorization": "{Authorization}"
+      }
+    },
+    
+    {
+      "DownstreamPathTemplate": "/api/cart/items/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/api/cart/items/{everything}",
+      "UpstreamHttpMethods": ["POST", "PUT", "DELETE"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/cart/guest/items",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/api/cart/guest/items",
+      "UpstreamHttpMethods": ["POST"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      }
+    },
+
+    {
+  "DownstreamPathTemplate": "/api/cart/guest",
+  "DownstreamScheme": "http",
+  "DownstreamHostAndPorts": [
+    {
+      "Host": "localhost",
+      "Port": 5003
+    }
+  ],
+  "UpstreamPathTemplate": "/api/cart/guest",
+  "UpstreamHttpMethods": ["GET", "POST"],
+  "CacheOptions": {
+    "TtlSeconds": 60,
+    "Region": "default"
+  }
+},
+    
+    {
+      "DownstreamPathTemplate": "/api/products/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/products/{everything}",
+      "UpstreamHttpMethods": ["POST", "PUT", "DELETE"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/products/search",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/products/search",
+      "UpstreamHttpMethods": ["GET"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/categories/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/categories/{everything}",
+      "UpstreamHttpMethods": ["GET"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/orders/client/{clientId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/api/orders/client/{clientId}",
+      "UpstreamHttpMethods": ["GET"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddHeadersToRequest": {
+        "Api-Gateway": "ecommerce-client",
+        "Authorization": "{Authorization}"
+      }
+    },
+    
+    {
+      "DownstreamPathTemplate": "/api/orders/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/api/orders/{everything}",
+      "UpstreamHttpMethods": ["GET", "POST", "PUT", "DELETE"],
+      "CacheOptions": {
+        "TtlSeconds": 60,
+        "Region": "default"
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    
+    {
+  "DownstreamPathTemplate": "/api/checkout",
+  "DownstreamScheme": "http",
+  "DownstreamHostAndPorts": [
+    {
+      "Host": "localhost",
+      "Port": 5004
+    }
+  ],
+  "UpstreamPathTemplate": "/api/checkout",
+  "UpstreamHttpMethods": ["POST"],
+  "AddHeadersToRequest": {
+    "Api-Gateway": "Ocelot"
+  },
+  "AuthenticationOptions": {
+    "AuthenticationProviderKey": "Bearer",
+    "AllowedScopes": []
+  }
+},
+{
+  "DownstreamPathTemplate": "/api/checkout/guest",
+  "DownstreamScheme": "http",
+  "DownstreamHostAndPorts": [
+    {
+      "Host": "localhost",
+      "Port": 5004
+    }
+  ],
+  "UpstreamPathTemplate": "/api/checkout/guest",
+  "UpstreamHttpMethods": ["POST"],
+  "AddHeadersToRequest": {
+    "Api-Gateway": "Ocelot"
+  }
+},
+{
+  "DownstreamPathTemplate": "/api/checkout/{id}",
+  "DownstreamScheme": "http",
+  "DownstreamHostAndPorts": [
+    {
+      "Host": "localhost",
+      "Port": 5004
+    }
+  ],
+  "UpstreamPathTemplate": "/api/checkout/{id}",
+  "UpstreamHttpMethods": ["GET"],
+  "AddHeadersToRequest": {
+    "Api-Gateway": "Ocelot"
+  }
+}
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5100",
+    "RateLimitOptions": {
+      "QuotaExceededMessage": "You are overwhelming the system with multiple requests, relax a bit."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+<main>
+
+  <div class="welcome-message">
+    <h1 i18n>Discover the future of shopping</h1>
+    <p i18n>Experience next-generation products with cutting-edge technology and innovative design</p>
+  </div>
+  
+  <h2 i18n>Featured Products</h2>
+  <sl-spinner *ngIf="productService.loading()" class="loading"></sl-spinner>
+  <p *ngIf="!productService.loading() && productService.error()" class="error" i18n>
+    {{ productService.error() }}
+  </p>
+  <div class="product-grid" *ngIf="!productService.loading() && !productService.error() && productService.products().length > 0">
+    <app-product-card *ngFor="let product of productService.products()" [product]="product"></app-product-card>
+  </div>
+  <p *ngIf="!productService.loading() && !productService.error() && productService.products().length === 0" i18n>
+    No featured products available
+  </p>
+
+  <div class="why-choose-twirlshop">
+    <h2 i18n>Why Choose Twirlshop?</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <sl-icon name="lightning" class="feature-icon"></sl-icon>
+        <h3 i18n>Lightning Fast</h3>
+        <p i18n>Experience the future with our quantum-speed delivery system.</p>
+      </div>
+      <div class="feature">
+        <sl-icon name="lock" class="feature-icon"></sl-icon>
+        <h3 i18n>Secure Shopping</h3>
+        <p i18n>Advanced encryption protects your data with military-grade security.</p>
+      </div>
+      <div class="feature">
+        <sl-icon name="truck" class="feature-icon"></sl-icon>
+        <h3 i18n>Free Delivery</h3>
+        <p i18n>Free shipping on all orders over $99 with our drone delivery network.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cta-section">
+    <h2 i18n>Ready to Experience the Future?</h2>
+    <p i18n>Join millions of customers who have already discovered tomorrow's technology today.</p>
+   <sl-button variant="primary" [routerLink]="['/products']" i18n>Shop Now</sl-button>
+  </div>
+</main>

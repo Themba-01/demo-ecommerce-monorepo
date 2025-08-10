@@ -1,0 +1,152 @@
+<!-- File: C:\Users\USER\demo-ecommerce-monorepo\apps\frontend\src\app\features\authentication\pages\register\register.component.html -->
+<main>
+  <h1 i18n>Sign Up</h1>
+  <form class="form__container register__form" [formGroup]="registerForm" (ngSubmit)="sendForm()">
+    <div class="form-control__container">
+      <sl-input
+        class="input--primary"
+        name="name"
+        placeholder="Enter your name"
+        label="Name"
+        i18n-label
+        i18n-placeholder
+        appSlInputControl
+        appSlInputIconFocus
+        appTrim
+        required
+        formControlName="name"
+      >
+        <sl-icon name="person" slot="prefix" />
+      </sl-input>
+    </div>
+    <div class="form-control__container">
+      <sl-input
+        class="input--primary"
+        name="email"
+        placeholder="Enter your email"
+        label="Email"
+        i18n-label
+        i18n-placeholder
+        appSlInputControl
+        appSlInputIconFocus
+        appLowercase
+        appTrim
+        required
+        formControlName="email"
+      >
+        <sl-icon name="person-circle" slot="prefix" />
+      </sl-input>
+    </div>
+    <div class="form-control__container">
+      <sl-input
+        type="password"
+        class="input--primary"
+        name="password"
+        placeholder="Enter your password"
+        password-toggle
+        label="Password"
+        i18n-label
+        i18n-placeholder
+        appSlInputControl
+        appSlInputIconFocus
+        required
+        formControlName="password"
+      >
+        <sl-icon name="lock" slot="prefix" />
+      </sl-input>
+    </div>
+    <div class="form-control__container">
+      <sl-input
+        type="password"
+        class="input--primary"
+        name="confirmPassword"
+        placeholder="Confirm your password"
+        password-toggle
+        label="Confirm Password"
+        i18n-label
+        i18n-placeholder
+        appSlInputControl
+        appSlInputIconFocus
+        required
+        formControlName="confirmPassword"
+      >
+        <sl-icon name="lock" slot="prefix" />
+      </sl-input>
+    </div>
+    <div class="form-control__container">
+      <sl-input
+        class="input--primary"
+        name="telephoneNumber"
+        placeholder="Enter your telephone number"
+        label="Telephone Number"
+        i18n-label
+        i18n-placeholder
+        appSlInputControl
+        appSlInputIconFocus
+        appTrim
+        required
+        formControlName="telephoneNumber"
+      >
+        <sl-icon name="phone" slot="prefix" />
+      </sl-input>
+    </div>
+    <div class="form-control__container">
+      <sl-input
+        class="input--primary"
+        name="address"
+        placeholder="Enter your address"
+        label="Address"
+        i18n-label
+        i18n-placeholder
+        appSlInputControl
+        appSlInputIconFocus
+        appTrim
+        required
+        formControlName="address"
+      >
+        <sl-icon name="house" slot="prefix" />
+      </sl-input>
+    </div>
+    <div class="form-control__container">
+      <sl-select
+        class="select--primary"
+        name="role"
+        label="Role"
+        i18n-label
+        appSlSelectControl
+        formControlName="role"
+      >
+        <sl-option value="Customer" i18n>Customer</sl-option>
+        <sl-option value="Admin" i18n>Admin</sl-option>
+      </sl-select>
+    </div>
+    <div class="form-control__container">
+      <sl-checkbox
+        name="terms"
+        appSlCheckboxControl
+        formControlName="terms"
+      >
+        <ng-container i18n>I agree to the terms and conditions</ng-container>
+      </sl-checkbox>
+    </div>
+    <div class="form-control__container">
+      <sl-button
+        class="button--primary"
+        size="medium"
+        pill
+        type="submit"
+        [disabled]="formState().isLoading"
+        [attr.loading]="formState().isLoading || null"
+      >
+        <ng-container i18n>Sign Up</ng-container>
+      </sl-button>
+    </div>
+    <div>
+      <p class="form-footer__paragraph">
+        <a class="form-footer__link" [routerLink]="authUrls.logIn">
+          <ng-container i18n>Already have an account? Sign In</ng-container>
+        </a>
+      </p>
+    </div>
+  </form>
+</main>

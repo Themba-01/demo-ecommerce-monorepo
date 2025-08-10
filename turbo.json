@@ -1,0 +1,53 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "dev": {
+      "dependsOn": ["^dev"],
+      "outputs": [],
+      "cache": false
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [
+        "apps/frontend/dist/**",
+        "apps/frontend/.angular/**",
+        "apps/backend/*/bin/**",
+        "apps/backend/*/obj/**"
+      ],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^test"],
+      "outputs": [],
+      "cache": false
+    },
+    "start": {
+      "cache": false,
+      "dependsOn": ["build"]
+    },
+    "start:product": {
+      "cache": false,
+      "dependsOn": ["build"]
+    },
+    "start:order": {
+      "cache": false,
+      "dependsOn": ["build"]
+    },
+    "start:auth": {
+      "cache": false,
+      "dependsOn": ["build"]
+    },
+    "start:gateway": {
+      "cache": false,
+      "dependsOn": ["start:product", "start:order", "start:auth"]
+    },
+    "start:all": {
+      "cache": false,
+      "dependsOn": ["start:product", "start:order", "start:auth", "start:gateway"]
+    }
+  }
+}

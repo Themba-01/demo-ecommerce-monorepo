@@ -1,0 +1,42 @@
+<main>
+  <h1 i18n>Order Confirmation</h1>
+  <sl-spinner *ngIf="loading()"></sl-spinner>
+  <sl-alert variant="success" open *ngIf="order() && !loading()" i18n>Thank you for your order!</sl-alert>
+  <sl-alert *ngIf="error()" variant="danger" open>{{ error() }}</sl-alert>
+  <ng-container *ngIf="order() as order">
+    <div *ngIf="!loading()">
+      <p i18n>Order ID: {{ order.id }}</p>
+      <p i18n>Status: {{ order.status }}</p>
+      <p i18n>Payment Status: {{ order.paymentStatus }}</p>
+      <p i18n>Placed on: {{ order.createdAt | date }}</p>
+      <p i18n>Estimated Delivery: 5-7 business days</p>
+      <h2 i18n>Items</h2>
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th i18n>Product</th>
+            <th i18n>Variant</th>
+            <th i18n>Quantity</th>
+            <th i18n>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td>{{ item.productName || 'Product ID: ' + item.productId }}</td>
+            <td>{{ item.variantName || (item.productVariantId ? 'Variant ' + item.productVariantId : 'N/A') }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price * item.quantity | currency }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p i18n>Subtotal: {{ order.subtotal | currency }}</p>
+      <p i18n>Tax: {{ order.tax | currency }}</p>
+      <p i18n>Shipping: {{ order.shippingCost | currency }}</p>
+      <strong i18n>Total: {{ order.total | currency }}</strong>
+      <h2 i18n>Shipping Address</h2>
+      <p>{{ order.shippingAddress.street }}</p>
+      <p>{{ order.shippingAddress.city }}, {{ order.shippingAddress.state }} {{ order.shippingAddress.postalCode }}</p>
+      <p>{{ order.shippingAddress.country }}</p>
+    </div>
+  </ng-container>
+</main>

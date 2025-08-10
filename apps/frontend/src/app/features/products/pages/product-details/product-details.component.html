@@ -1,0 +1,123 @@
+<!-- <main *ngIf="product() as product">
+  <div class="product-details-container">
+    <!-- Image Carousel -->
+    <!-- <div class="image-section">
+      <img [ngSrc]="selectedImage() || 'https://picsum.photos/id/28/500/500'"
+           alt="{{ product.name }}"
+           width="300"
+           height="300"
+           i18n-alt />
+      <div class="thumbnail-container">
+        <img *ngFor="let image of product.images"
+             [ngSrc]="image.imageUrl"
+             alt="{{ product.name }} thumbnail"
+             width="60"
+             height="60"
+             (click)="selectImage(image.imageUrl)"
+             [class.selected]="image.imageUrl === selectedImage()"
+             i18n-alt />
+      </div>
+    </div> -->
+
+    <!-- Product Info -->
+    <!-- <div class="info-section">
+      <h2>{{ product.name }}</h2>
+      <p>{{ (selectedVariant()?.price || product.price) | currency }}</p>
+      <p *ngIf="selectedVariant()?.stockQuantity ?? product.quantity"i18n>
+        Available: {{ selectedVariant()?.stockQuantity ?? product.quantity }}
+      </p>
+      <p *ngIf="product.description">{{ product.description }}</p> -->
+
+      <!-- Sizes -->
+      <!-- <div class="sizes-section" *ngIf="product.variants.length > 0">
+        <h3 i18n>Available Sizes</h3>
+        <sl-button *ngFor="let variant of product.variants"
+                   [variant]="variant === selectedVariant() ? 'primary' : 'default'"
+                   [disabled]="variant.stockQuantity === 0"
+                   (click)="selectVariant(variant)">
+          {{ variant.size }}
+        </sl-button>
+      </div> -->
+
+      <!-- Attributes -->
+      <!-- <div class="attributes-section" *ngIf="product.attributes.length > 0">
+        <h3 i18n>Product Details</h3>
+        <ul>
+          <li *ngFor="let attr of product.attributes">
+            <strong>{{ attr.key }}:</strong> {{ attr.value }}
+          </li>
+        </ul>
+      </div>
+      <sl-button variant="primary" (click)="addToCart()" i18n>Add to Cart</sl-button>
+    </div>
+  </div>
+</main>
+<main *ngIf="!product()">
+  <p i18n>Product not found</p>
+</main> --> -->
+
+<main *ngIf="product() as product">
+  <div class="product-details-container">
+    <!-- Image Carousel -->
+    <div class="image-section">
+      <img
+        [ngSrc]="selectedImage() || 'https://picsum.photos/id/28/500/500'"
+        alt="{{ product.name }}"
+        width="300"
+        height="300"
+        i18n-alt
+      />
+      <div class="thumbnail-container">
+        <img
+          *ngFor="let image of product.images"
+          [ngSrc]="image.imageUrl"
+          alt="{{ product.name }} thumbnail"
+          width="60"
+          height="60"
+          (click)="selectImage(image.imageUrl)"
+          [class.selected]="image.imageUrl === selectedImage()"
+          i18n-alt
+        />
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="info-section">
+      <h2>{{ product.name }}</h2>
+      <p>{{ (selectedVariant()?.price || product.price) | currency }}</p>
+      <p *ngIf="selectedVariant()?.stockQuantity ?? product.quantity" i18n>
+        Available: {{ selectedVariant()?.stockQuantity ?? product.quantity }}
+      </p>
+      <p *ngIf="product.description">{{ product.description }}</p>
+
+      <!-- Sizes -->
+      <div class="sizes-section" *ngIf="product.variants.length > 0">
+        <h3 i18n>Available Sizes</h3>
+        <sl-button
+          *ngFor="let variant of product.variants"
+          [variant]="variant === selectedVariant() ? 'primary' : 'default'"
+          [disabled]="variant.stockQuantity === 0"
+          (click)="selectVariant(variant)"
+        >
+          {{ variant.size }}
+        </sl-button>
+      </div>
+
+      <!-- Attributes -->
+      <div class="attributes-section" *ngIf="product.attributes.length > 0">
+        <h3 i18n>Product Details</h3>
+        <ul>
+          <li *ngFor="let attr of product.attributes">
+            <strong>{{ attr.key }}:</strong> {{ attr.value }}
+          </li>
+        </ul>
+      </div>
+      <sl-button variant="primary" (click)="addToCart()" i18n>Add to Cart</sl-button>
+      <sl-button variant="default" (click)="close()" i18n>Close</sl-button>
+    </div>
+  </div>
+</main>
+<main *ngIf="!product()">
+  <p i18n>Product not found</p>
+  <sl-button variant="default" (click)="close()" i18n>Close</sl-button>
+</main>

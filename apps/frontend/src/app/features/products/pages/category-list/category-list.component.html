@@ -1,0 +1,19 @@
+<main>
+  <h1 i18n>Browse Categories</h1>
+  <p i18n>Explore our wide range of product categories</p>
+
+  <sl-spinner *ngIf="categoryService.loading()" class="loading"></sl-spinner>
+  <p *ngIf="!categoryService.loading() && categoryService.error()" class="error" i18n>
+    {{ categoryService.error() }}
+  </p>
+  <div class="category-grid" *ngIf="!categoryService.loading() && !categoryService.error() && categoryService.categories().length > 0">
+    <sl-card *ngFor="let category of categoryService.categories()" [routerLink]="['/products/category', category.id]">
+      <h3>{{ category.name }}</h3>
+      <p *ngIf="category.description">{{ category.description }}</p>
+      <sl-button variant="primary" i18n>View Products</sl-button>
+    </sl-card>
+  </div>
+  <p *ngIf="!categoryService.loading() && !categoryService.error() && categoryService.categories().length === 0" i18n>
+    No categories available
+  </p>
+</main>
